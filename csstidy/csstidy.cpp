@@ -232,7 +232,7 @@ map<string,string> csstidy::dissolve_4value_shorthands(string property, string v
 		value = gvw_important(value);
 		important = "!important";
 	}
-	vector<string> values = explode(" ",value);
+	vector<string> values = explode_values(value);
 
 	if(values.size() == 4 && shorthands[property].size() == 4)
 	{

@@ -29,6 +29,9 @@ char s_at(const string &istring, int pos);
 // Splits a string at e
 vector<string> explode(const string e, string s, const bool check = false);
 
+// Splits on spaces but doesn't split inside parentheses (for calc() etc.)
+vector<string> explode_values(string value);
+
 // Implodes a string at e
 std::string implode(const string e, const vector<string> s);
 

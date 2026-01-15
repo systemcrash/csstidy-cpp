@@ -490,16 +490,20 @@ void csstidy::parse_css(string css_input)
 			}
 			else if(!pn)
 			{
-				cur_sub_value += css_input[i];
-
-				if(ctype_space(css_input[i]))
+				if(ctype_space(css_input[i]) && cur_function_arr.empty())
 				{
+					// Space outside of any function - split here
 					if(trim(cur_sub_value) != "")
 					{
 						cur_sub_value = optimise_subvalue(cur_sub_value, cur_property, cur_function);
 						cur_sub_value_arr.push_back(trim(cur_sub_value));
 					}
 					cur_sub_value = "";
+				}
+				else
+				{
+					// Either not a space, or we're inside a function - add to current sub-value
+					cur_sub_value += css_input[i];
 				}
 			}
 			break;

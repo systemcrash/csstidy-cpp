@@ -71,6 +71,51 @@ string implode(const string e,const vector<string> s)
 	return ret;
 }
 
+// Split on spaces but don't split inside parentheses (for calc() etc.)
+vector<string> explode_values(string value)
+{
+	vector<string> ret;
+	string current;
+	int paren_depth = 0;
+	
+	for(size_t i = 0; i < value.length(); ++i)
+	{
+		char c = value[i];
+		
+		if(c == '(')
+		{
+			paren_depth++;
+			current += c;
+		}
+		else if(c == ')')
+		{
+			paren_depth--;
+			current += c;
+		}
+		else if(c == ' ' && paren_depth == 0)
+		{
+			// Space outside of parentheses - this is a split point
+			if(!current.empty())
+			{
+				ret.push_back(current);
+				current = "";
+			}
+		}
+		else
+		{
+			current += c;
+		}
+	}
+	
+	// Handle the last value
+	if(!current.empty())
+	{
+		ret.push_back(current);
+	}
+	
+	return ret;
+}
+
 string build_value(const vector<string> subvalues)
 {
 	string ret;

@@ -33,7 +33,7 @@ string shorthand(string value)
 		important = "!important";
 	}
 
-	vector<string> values = explode(" ",value);
+	vector<string> values = explode_values(value);
 	switch(values.size())
 	{
 		case 4:
