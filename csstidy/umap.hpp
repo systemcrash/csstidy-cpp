@@ -122,6 +122,7 @@ class umap
 			{
 				return sortv[index]->second;
 			}
+			throw std::out_of_range("umap::at index out of range");
 		}
 
 		// Iterator

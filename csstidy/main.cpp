@@ -17,11 +17,11 @@
  *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-using namespace std;
-
 #include "csspp_globals.hpp"
 
 #include "prepare.hpp"
+
+using namespace std;
 
 map< string, vector<string> > predefined_templates;
 
