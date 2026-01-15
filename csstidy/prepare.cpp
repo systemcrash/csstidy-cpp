@@ -348,6 +348,7 @@ void prepare()
 	all_properties["width"] = "CSS2.0,CSS2.1,CSS3.0";
 	all_properties["widows"] = "CSS2.0,CSS2.1,CSS3.0";
 	all_properties["word-wrap"] = "CSS3.0";
+	all_properties["word-break"] = "CSS3.0";
 	all_properties["z-index"] = "CSS1.0,CSS2.0,CSS2.1,CSS3.0";
 	/* Speech */
 	all_properties["volume"] = "CSS2.0,CSS2.1,CSS3.0";
